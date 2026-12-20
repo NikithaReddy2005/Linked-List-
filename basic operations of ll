@@ -1,0 +1,223 @@
+""" linked list creation"""
+# node creation
+class Node:
+    def __init__(self,data):
+        self.val=data
+        self.next=None
+a=Node(10)     #a ,a.next-> None
+b=Node(20)     #b ,b.next-> None
+c=Node(30)     #c ,c.next-> None
+# linking nodes
+a.next=b       #a->b
+b.next=c       #b->c
+
+head=a  # head is the first node
+
+"""Linked List Traversal
+
+What is traversal?
+Traversal means visiting every node in a linked list, one after another, until we reach the end.
+Suppose we have:
+
+10 → 20 → 30 → 40 → None
+
+Our objective is to print:
+10
+20
+30
+40
+
+
+But remember, unlike Python lists, we cannot simply use:
+for i in range(len(arr)):
+
+
+Why? Because linked lists don't provide direct index-based access.
+
+We need to move from one node to another using .next.
+"""
+
+curr=head
+while curr!= None:
+    print(curr.val)
+    curr=curr.next
+    
+"""Insertion in Linked Lists
+Our next goal is to learn how to insert a new node.
+
+There are three types:
+1. Insertion at beginning.
+2. Insertion at end.
+3. Insertion at a specific position.
+1. Insertion at the beginning
+Suppose we have:
+
+10 → 20 → 30 → None
+
+We want to insert 5 at the beginning.
+
+Expected result:
+
+5 → 10 → 20 → 30 → None
+Step 1: Create a new node
+new_node = Node(5)
+
+
+Now we have a separate node containing 5.
+Step 2: Connect the new node
+Think about this:
+
+The new node must point to the existing first node (10).
+Before insertion
+head
+10 → 20 → 30 → None
+
+After connecting the new node
+5
+
+10 → 20 → 30 → None
+
+After updating head
+head
+5 → 10 → 20 → 30 → None
+"""
+#insertion at begining      #t.c:O(1)
+newNode=Node(5)
+newNode.next=head 
+head=newNode     #head =5
+#travesing
+curr =head
+while(curr!=None):
+    print(curr.val,end=" ")
+    curr=curr.next
+
+
+#insertion at the end 5 10 20 30 40
+curr=head
+newNode2=Node(40)
+while curr.next!=None:  #at the end t.c:O(n)
+    curr=curr.next
+curr.next=newNode2
+print("insertion at end")
+curr=head
+while(curr!=None):       #to check traversing
+    print(curr.val,end=" ")
+    curr=curr.next
+
+
+
+#insertion at specific position
+"""Step 1: Create a new node
+new_node = Node(25)
+
+
+Step 2: Reach the node before the insertion position
+
+We want to insert at index 2.
+
+The node before index 2 is at index 1 (value 20).
+
+We use a counter to reach it.
+curr = headcount = 0while count < position - 1:    curr = curr.next    count += 1
+
+
+Let's understand the variables:
+Variable	Purpose
+curr	Tracks current node
+count	Tracks current index
+position	Where we want to insert
+For position 2:
+- Initially, curr points to 10, count = 0.
+- Move to 20, count = 1.
+- Stop because count is no longer less than position - 1.
+Now curr points to 20.
+3. The most important part: Connecting nodes
+We currently have:
+
+10 → 20 → 30 → 40
+
+New node:
+
+25 → None
+
+We need to connect them in the correct order.
+
+Think:
+1. The new node should point to which node?
+2. The previous node should point to which node?
+The two reference updates are:
+new_node.next = curr.nextcurr.next = new_node
+
+
+Why this order?
+
+First preserve the connection to 30 by linking 25 to 30.
+
+Then connect 20 to 25.
+
+If you connect 20 to 25 first, you lose your direct reference to 30 unless you saved it elsewhere.
+"""
+newNode3=Node(15)
+curr=head 
+position =2
+count=0
+while(count<position-1):
+    curr=curr.next
+    count+=1
+newNode3.next=curr.next   #befor adding val first connect the newnode with next half to preserve the connection
+curr.next=newNode3
+
+
+print("insertion at specific location")
+
+curr=head
+while(curr!=None):   #tarversing 
+    print(curr.val)
+    curr=curr.next
+
+"""-----------------------------------------------------------------------------------------------------------"""
+"""DELETION OF LL"""
+#1.deletion at the begining
+head=head.next
+curr=head
+print("deletion at the begining ")
+while(curr!=None):   #tarversing 
+    print(curr.val)
+    curr=curr.next
+#2.deletion at the end
+curr=head
+while(curr.next.next!=None):
+    curr=curr.next
+curr.next=None
+print("deletion at end")
+curr=head
+while(curr!=None):   #tarversing 
+    print(curr.val)
+    curr=curr.next
+
+#3.deletion at a specific position
+pos=2
+curr=head
+count=0
+while(count<pos-1):
+    curr=curr.next
+    count+=1
+curr.next=curr.next.next
+print("deletion at specific position")
+curr=head
+while(curr!=None):   #tarversing 
+    print(curr.val)
+    curr=curr.next
+
+
+
+
+
+
+
+
+
+
+
+
+
